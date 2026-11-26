@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Recovery Workspace — The Registrar's Fragmented Student Index</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="workspace-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Back to introduction"><span class="wordmark-icon">R</span><span>REGISTRAR<br />DATA RECOVERY</span></a>
+      <nav class="header-nav" aria-label="Main navigation"><a href="index.html">← Introduction</a><span class="workspace-step">WORKSPACE&nbsp; / &nbsp;02</span></nav>
+    </header>
+    <main class="page-wrap workspace-main">
+      <section class="workspace-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FRAGMENT MERGE TOOL</p>
+        <h1>Recover the<br /><em>student index.</em></h1>
+        <p>Enter each fragment as a root ID and its left and right child IDs. Use <code>null</code> when a child is missing. IDs must be integers.</p>
+      </section>
+      <section class="workspace-grid" aria-label="BST recovery workspace">
+        <div class="input-card">
+          <div class="panel-heading"><div><span class="panel-index">01</span><h2>Fragment input</h2></div><span class="format-label">JSON ARRAY</span></div>
+          <p class="field-hint">Each item is one fragment. A fragment contains one to three nodes.</p>
+          <label class="sr-only" for="fragments-input">Enter fragments as a JSON array</label>
+          <textarea id="fragments-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="input-help">[
+  { "root": 8,  "left": 3,    "right": 10 },
+  { "root": 3,  "left": 1,    "right": 6 },
+  { "root": 10, "left": null, "right": 14 }
+]</textarea>
+          <div class="input-help" id="input-help"><span class="help-icon">i</span><span>Attach a fragment by matching its root to a leaf ID in another fragment. Use a nested <code>{ "id": 3, "left": 1 }</code> node to show a chain.</span></div>
+          <div class="input-actions"><button class="button button-primary" id="recover-button" type="button">Recover index <span aria-hidden="true">→</span></button><button class="button button-quiet" id="sample-button" type="button">Load example</button></div>
+          <p class="input-error" id="input-error" role="alert" hidden></p>
+          <div class="example-row"><span>TRY A SCENARIO</span><button type="button" data-scenario="valid">Valid merge</button><button type="button" data-scenario="conflict">Ordering conflict</button><button type="button" data-scenario="unused">Disconnected</button></div>
+        </div>
+
+        <div class="output-card" aria-live="polite" aria-atomic="false">
+          <div class="panel-heading"><div><span class="panel-index">02</span><h2>Recovery result</h2></div><span class="result-state" id="result-state">AWAITING INPUT</span></div>
+          <div class="empty-result" id="empty-result"><div class="empty-glyph"><span></span><span></span><span></span></div><h3>Your index will appear here.</h3><p>Submit the fragments to check their connections and ordering.</p></div>
+          <div class="recovery-result" id="recovery-result" hidden>
+            <div class="result-message"><span class="result-icon" id="result-icon">✓</span><div><h3 id="result-title">Index recovered</h3><p id="result-description"></p></div></div>
+            <div class="result-data" id="result-data">
+              <div class="data-row"><span>MERGED ROOT</span><strong id="merged-root">—</strong></div>
+              <div class="data-row"><span>INORDER TRAVERSAL</span><strong id="inorder-output">—</strong></div>
+              <div class="tree-output-wrap"><span>MERGED TREE</span><pre class="tree-output" id="tree-output"></pre></div>
+            </div>
+            <div class="impossible-data" id="impossible-data" hidden><div class="data-row"><span>STATUS</span><strong class="impossible-label">IMPOSSIBLE</strong></div><div class="failure-note" id="failure-note"></div><div class="data-row muted-row"><span>INORDER TRAVERSAL</span><strong>Unavailable — no merged tree</strong></div></div>
+          </div>
+          <div class="output-footnote"><span class="footnote-dot"></span><span>Strict ordering is checked through every subtree.</span></div>
+        </div>
+      </section>
+      <section class="format-note"><span class="format-mark">{ }</span><div><h2>Fragment format</h2><p>Use <code>{ "root": ID, "left": ID or nested node, "right": ID or nested node }</code>. Nested nodes have an <code>id</code> plus optional <code>left</code> and <code>right</code>. List every fragment in one JSON array. Student IDs must be distinct in the recovered tree.</p></div></section>
+    </main>
+    <footer class="site-footer page-wrap"><a class="wordmark" href="index.html"><span class="wordmark-icon">R</span><span>REGISTRAR<br />DATA RECOVERY</span></a><span>BST FRAGMENT RECOVERY</span><a href="index.html">Back to introduction ↗</a></footer>
+    <script src="workspace.js"></script>
+  </body>
+</html>

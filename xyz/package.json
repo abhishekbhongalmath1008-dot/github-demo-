@@ -1,0 +1,10 @@
+{
+  "name": "student-index-recovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recover one valid student index from small BST fragments.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

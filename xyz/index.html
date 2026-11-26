@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>The Registrar's Fragmented Student Index</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Registrar Index home"><span class="wordmark-icon">R</span><span>REGISTRAR<br />DATA RECOVERY</span></a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#approach">The approach</a>
+        <a class="nav-cta" href="workspace.html">Open recovery workspace <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero page-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> STUDENT RECORDS · STRUCTURAL RECOVERY</p>
+          <h1>The Registrar's<br /><em>Fragmented</em><br />Student Index</h1>
+          <p class="hero-lede">A database migration left the registrar with pieces of a student index. Reconnect the fragments, check the ordering, and recover one trustworthy search tree.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="workspace.html">Enter fragments <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#approach">Follow the recovery ↓</a>
+          </div>
+          <div class="hero-meta"><span>01</span> A guided BST recovery</div>
+        </div>
+        <div class="hero-art" aria-label="Three sample student index fragments waiting to be joined">
+          <div class="art-topline"><span>INCOMING RECORDS</span><span class="live-dot">●&nbsp; 03 FRAGMENTS</span></div>
+          <div class="fragment-board">
+            <div class="mini-fragment fragment-a">
+              <span class="fragment-label">FRAGMENT 01</span>
+              <div class="node node-dark">8</div>
+              <div class="mini-branches"><span></span><span></span></div>
+              <div class="node-row"><div class="node node-outline">3</div><div class="node node-ghost">·</div></div>
+            </div>
+            <div class="fragment-join" aria-hidden="true"><span>+ leaf match</span><b>⌁</b></div>
+            <div class="mini-fragment fragment-b">
+              <span class="fragment-label">FRAGMENT 02</span>
+              <div class="node node-accent">3</div>
+              <div class="mini-branches"><span></span><span></span></div>
+              <div class="node-row"><div class="node node-ghost">1</div><div class="node node-ghost">6</div></div>
+            </div>
+          </div>
+          <div class="art-bottomline"><span class="art-check">✓</span><span>Same ID. One connected index.</span><span class="art-arrow">↗</span></div>
+        </div>
+        <div class="hero-side-note">A STRUCTURAL VALIDATION<br />EXERCISE IN BINARY SEARCH TREES</div>
+      </section>
+
+      <section class="intro-band">
+        <div class="page-wrap intro-grid">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> THE SITUATION</p>
+          <div><h2>Records arrived in pieces.<br /><em>Order still matters.</em></h2><p>Each fragment is a small, internally ordered BST. A fragment can join the index only when its root ID matches an existing leaf. A familiar ID is the connection point; every other student record must keep its place.</p></div>
+          <div class="intro-stamp"><strong>BST</strong><span>LEFT &lt; ROOT<br />RIGHT &gt; ROOT</span></div>
+        </div>
+      </section>
+
+      <section class="approach page-wrap" id="approach">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> RECOVERY IN THREE CHECKS</p><h2>From fragments<br />to one index.</h2></div>
+          <p>Follow the structure as it comes together. A connection is valid only if the entire resulting tree stays ordered.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card" data-reveal>
+            <div class="step-number">01 <span>IMPORT</span></div>
+            <div class="step-content"><h3>Read each fragment</h3><p>Start with one to three unique student IDs per fragment. Check that each piece already follows the BST rule within its own structure.</p></div>
+            <div class="step-visual import-visual"><div class="visual-caption">FRAGMENT 02</div><div class="node node-accent">3</div><div class="mini-branches"><span></span><span></span></div><div class="node-row"><span class="node node-pale">1</span><span class="node node-pale">6</span></div></div>
+          </article>
+          <article class="step-card" data-reveal>
+            <div class="step-number">02 <span>CONNECT</span></div>
+            <div class="step-content"><h3>Match roots to leaves</h3><p>Find the fragment whose root starts the tree. Attach each remaining fragment where a leaf carries the same ID, using every fragment once.</p></div>
+            <div class="step-visual connect-visual"><div class="visual-caption">ID 3 MATCHES</div><div class="connect-diagram"><span class="node node-dark">8</span><span class="dash-branch"></span><span class="node node-accent">3</span><span class="join-mark">↙</span><small>leaf</small></div></div>
+          </article>
+          <article class="step-card" data-reveal>
+            <div class="step-number">03 <span>VALIDATE</span></div>
+            <div class="step-content"><h3>Check every subtree</h3><p>Verify each ID against all of its ancestors, not just its immediate parent. A misplaced record or a fragment that cannot be reached means recovery is impossible.</p></div>
+            <div class="step-visual validate-visual"><div class="visual-caption">ORDERING CHECK</div><div class="equation"><span>1 &lt; 3</span><i>✓</i><span>6 &lt; 8</span><i>✓</i><span>10 &gt; 8</span><i>✓</i></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-band">
+        <div class="page-wrap result-grid">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE RECOVERED INDEX</p><h2>One root.<br /><em>A checked order.</em></h2><p>When all fragments connect and the full BST is valid, the registrar gets the merged root and its inorder traversal: the student IDs in ascending order.</p><a class="button button-dark" href="workspace.html">Try your fragments <span aria-hidden="true">→</span></a></div>
+          <div class="result-card"><div class="result-card-header"><span>RECOVERY PREVIEW</span><span class="success-pill"><i></i> VALID BST</span></div><div class="preview-tree"><div class="preview-level"><span class="node node-dark">8</span></div><div class="preview-lines"><span></span><span></span></div><div class="preview-level"><span class="node node-accent">3</span><span class="node node-dark">10</span></div><div class="preview-lines preview-lines-four"><span></span><span></span><span></span><span></span></div><div class="preview-level"><span class="node node-pale">1</span><span class="node node-pale">6</span><span class="node node-pale">9</span><span class="node node-pale">14</span></div></div><div class="inorder-strip"><span>INORDER</span><strong>1&nbsp; → &nbsp;3&nbsp; → &nbsp;6&nbsp; → &nbsp;8&nbsp; → &nbsp;10&nbsp; → &nbsp;14</strong></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-wrap"><a class="wordmark" href="index.html"><span class="wordmark-icon">R</span><span>REGISTRAR<br />DATA RECOVERY</span></a><span>STRUCTURAL VALIDATION · BINARY SEARCH TREES</span><a href="workspace.html">Open workspace ↗</a></footer>
+    <script>
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-reveal');
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: 0.16 });
+        document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
+      }
+    </script>
+  </body>
+</html>
